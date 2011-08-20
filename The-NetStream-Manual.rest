@@ -1,3 +1,7 @@
+====================
+The NetStream Manual
+====================
+
 
 The  NetStream framework allows to export the idea of "streams of graph events" to other languages than Java, through a network interface. The aim is mainly to allow the use of GraphStream with other projects written in other languages. However, since it is a network interface it also allows the use of several machines. The protocol is optimized to be have as low overhead as possible. 
 
