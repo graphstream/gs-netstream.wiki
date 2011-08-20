@@ -1,9 +1,7 @@
-====================
-The NetStream Manual
-====================
 
-The  NetStream framework allow to export the idea of "streams of graph events" to other languages than Java through a network interface. The aim is mainly to have allow the use of GraphStream with other projects written in other languages. Since it is a network interface it also allow the use of several machines. The protocols is optimized to be have as low overhead as possible. 
-It is also possible to plug other java program to GraphStream with this mechanism although GraphStream's `RMI`_ implementation would be more efficient. 
+The  NetStream framework allows to export the idea of "streams of graph events" to other languages than Java, through a network interface. The aim is mainly to allow the use of GraphStream with other projects written in other languages. However, since it is a network interface it also allows the use of several machines. The protocol is optimized to be have as low overhead as possible. 
+
+If you are looking for a Java-to-Java network link between GraphStream and some other project, you may prefer GraphStream's `RMI`_ facilities. 
 
 
 This document is organized in 3 sections. The first one details the Receiver's mechanisms. The second section describes the Sender. The last section details the NetStream Protocol. 
@@ -17,8 +15,6 @@ This document is organized in 3 sections. The first one details the Receiver's m
 
 Receiver
 ========
-
-
 
 This one is responsible for receiving graph events from the network following the "NetStream" protocol. Events are then dispatched to pipes according to a given names. Here we consider that several stream of events (independent one another) can be handled by the receiver. We thus introduce the idea of **stream ID** where a stream is identified by an ID. 
 
