@@ -10,6 +10,7 @@ If you are looking for a Java-to-Java network link between GraphStream and some 
 This document is organized in 3 sections. The first one details the Receiver's mechanisms. The second section describes the Sender. The last section details the NetStream Protocol. 
 
 
+ 
 .. _RMI: http://graphstream-project.org/doc/Tutorials/Using-remote-source_1.0/
  
 
