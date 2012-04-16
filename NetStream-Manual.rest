@@ -162,7 +162,7 @@ A message, as it is created by a sender, is composed of three main parts, like s
 Data Types
 ----------
 
-Before sending a value whose type is unknown (integer, double, string, array...) one have to specify its type (and if applicable, its length) to the server. Value types are defined to allow the server to recognize the type of a value. When applicable (strings, tables, raw data) types are followed by a length. This length is always coded with a 16-bits signed short and usually represents the number of elements (for arrays).
+Before sending a value whose type is unknown (integer, double, string, array...) one have to specify its type (and if applicable, its length) to the server. Value types are defined to allow the server to recognize the type of a value. When applicable (strings, tables, raw data) types are followed by a length. This length is always coded with a 32-bits signed short and usually represents the number of elements (for arrays).
 
 
 
@@ -213,7 +213,7 @@ Before sending a value whose type is unknown (integer, double, string, array...)
   Announces an array of characters. Followed by first, a 32-bits integer for the size in bytes (not in number of characters) of the string, then by the unicode string itself.
 - ``TYPE_RAW`` [0x5F]
 
-  Announces raw data, good for serialization or to exchange data the will then be understood in any language (an image, for instance). Followed by first, a 16-bits integer indicating the length in bytes of the dataset, and then by the data itself, as unsigned bytes.
+  Announces raw data, good for serialization or to exchange data the will then be understood in any language (an image, for instance). Followed by first, a 32-bits integer indicating the length in bytes of the dataset, and then by the data itself, as unsigned bytes.
 - ``TYPE_ARRAY`` [0x60]
 
   Announces an undefined-type array. Followed by first, a 32-bits integer indicating the number of elements, and then, the elements themselves. The elements themselves have to give their types. It may contain data of different types or even other arrays.
