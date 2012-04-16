@@ -162,7 +162,7 @@ A message, as it is created by a sender, is composed of three main parts, like s
 Data Types
 ----------
 
-Before sending a value whose type is unknown (integer, double, string, array...) one have to specify its type (and if applicable, its length) to the server. Value types are defined to allow the server to recognize the type of a value. When applicable (strings, tables, raw data) types are followed by a length. This length is always coded with a 32-bits signed short and usually represents the number of elements (for arrays).
+Before sending a value whose type is unknown (integer, double, string, array...) one have to specify its type (and if applicable, its length) to the server. Value types are defined to allow the server to recognize the type of a value. When applicable (strings, tables, raw data) types are followed by a length. This length is always coded with a 32-bits signed integer and usually represents the number of elements (for arrays).
 
 
 
