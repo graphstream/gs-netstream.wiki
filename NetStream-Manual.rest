@@ -265,7 +265,7 @@ Here is a list of graph event identifiers followed by the expected information t
 
   Clear the graph. This event will remove any attribute or element in the graph.
 
-  .. figure:: EVENT_STEP.png
+  .. figure:: EVENT_CLEARED.png
 
 - ``EVENT_ADD_GRAPH_ATTR`` [0x16] 
 
