@@ -162,11 +162,10 @@ A message, as it is created by a sender, is composed of three main parts, like s
 Data Types
 ----------
 
-Before sending a value whose type is unknown (integer, double, string, array...) one have to specify its type (and if applicable, its length) to the server. Value types are defined to allow the server to recognize the type of a value. When applicable (strings, tables, raw data) types are followed by a length. This length is always coded with a 32-bits signed integer and usually represents the number of elements (for arrays). Apart from array length (but we should update) integer values tend to be encoded with a more space-efficient format, [varints]
-(https://developers.google.com/protocol-buffers/docs/encoding).  Those varint can be signed or unsigned.
+Before sending a value whose type is unknown (integer, double, string, array...) one have to specify its type (and if applicable, its length) to the server. Value types are defined to allow the server to recognize the type of a value. When applicable (strings, tables, raw data) types are followed by a length. This length is always coded with a 32-bits signed integer and usually represents the number of elements (for arrays). Apart from array length (but we should update) integer values tend to be encoded with a more space-efficient format, `varints`_.  Those varint can be signed or unsigned.
 
 
-
+.. _varints: https://developers.google.com/protocol-buffers/docs/encoding
 
 - ``TYPE_BOOLEAN`` [0x50]
   
@@ -225,6 +224,8 @@ Graph Events
 ------------
 
 the graph event, as created by a sender, is the third part of the whole sent message.  It is made of several parts that differ according the event. The common information is the first byte of the event, that identifies the event. Then, other data depending on the event follow up. Those event identifiers are one byte long. To avoid problems between languages (mainly because of java) those bytes are unsigned and only positive values are used. So, any event identifier will take a value between 0 and 127.
+
+After the event type byte come two information: the **StreamID** and the **TimeID**. Those two are use by GraphStream in ordrer to keep the event stream consistant. The **StreamID** is always a string while the **TimeID** is an unsigned long (internaly encoded with an unsigned varint).
 
 Here is a list of graph event identifiers followed by the expected information to fulfill these events:
 
