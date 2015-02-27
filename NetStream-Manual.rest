@@ -162,7 +162,9 @@ A message, as it is created by a sender, is composed of three main parts, like s
 Data Types
 ----------
 
-Before sending a value whose type is unknown (integer, double, string, array...) one have to specify its type (and if applicable, its length) to the server. Value types are defined to allow the server to recognize the type of a value. When applicable (strings, tables, raw data) types are followed by a length. This length is always coded with a 32-bits signed integer and usually represents the number of elements (for arrays).
+Before sending a value whose type is unknown (integer, double, string, array...) one have to specify its type (and if applicable, its length) to the server. Value types are defined to allow the server to recognize the type of a value. When applicable (strings, tables, raw data) types are followed by a length. This length is always coded with a 32-bits signed integer and usually represents the number of elements (for arrays). Apart from array length (but we should update) integer values tend to be encoded with a more space-efficient format, [varints]
+(https://developers.google.com/protocol-buffers/docs/encoding).  Those varint can be signed or unsigned.
+
 
 
 
@@ -175,27 +177,27 @@ Before sending a value whose type is unknown (integer, double, string, array...)
 - ``TYPE_BYTE`` [0x52]
 
   Announces a byte. Followed by a 8-bit signed byte.
-- ``TYPE_INT_BYTE`` [0x53]
+- ``TYPE_INT_ARRAY`` [0x53]
 
   Announces an array of bytes. Followed by first, a 32-bit integer that indicates the length in number of elements of this array, and then, by the actual sequence of 8-bit signed bytes.
 - ``TYPE_SHORT`` [0x54]
 
-  Announces a short. Followed by a 16-bit signed short.
+  Announces a short. Followed by a signed varint.
 - ``TYPE_SHORT_ARRAY`` [0x55]
 
-  Announces an array of shorts. Followed by first, a 32-bit integer that indicates the length in number of elements of this array, and then, by the actual sequence of 16-bit signed shorts.
+  Announces an array of shorts. Followed by first, a 32-bit integer that indicates the length in number of elements of this array, and then, by the actual sequence of signed varints.
 - ``TYPE_INT`` [0x56]
 
-  Announces an integer. Followed by a 32-bit signed integer.
+  Announces an integer. Followed by a signed varint.
 - ``TYPE_INT_ARRAY`` [0x57]
 
-  Announces an array of integers. Followed by first, a 32-bit integer that indicates the length in number of elements of this array, and then, the actual sequence of 32-bit signed integers.
+  Announces an array of integers. Followed by first, a 32-bit integer that indicates the length in number of elements of this array, and then, the actual sequence of signed varints.
 - ``TYPE_LONG`` [0x58]
 
-  Announces a long. Followed by a 64-bit signed long.
+  Announces a long. Followed by a signed varint.
 - ``TYPE_LONG_ARRAY`` [0x59]
 
-  Announces an array of longs. Followed by first, a 32-bit integer that indicates the length in number of elements of this array, and then, by the actual sequence of 64-bit signed longs.
+  Announces an array of longs. Followed by first, a 32-bit integer that indicates the length in number of elements of this array, and then, by the actual sequence of signed varints.
 - ``TYPE_FLOAT`` [0x5A]
 
   Announces a float. Followed by a 32-bit single precision signed floating point number.
@@ -362,7 +364,6 @@ Here is a list of graph event identifiers followed by the expected information t
   .. figure:: EVENT_DEL_NODE_ATTR.png
 
  
-
 
 
 
